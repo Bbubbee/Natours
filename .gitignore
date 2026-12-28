@@ -1,0 +1,14 @@
+# Dependencies (reinstall with npm install)
+node_modules/
+
+# Secrets
+config.env
+.env
+*.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
