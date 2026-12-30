@@ -21,7 +21,16 @@ exports.getAllTours = async (req, res) => {
       const sortBy = req.query.sort.split('/').join(' ');
       query = query.sort(sortBy);
     } else {
+      // Default sort.
       query = query.sort('-createdAt');
+    }
+
+    // Field limiting.
+    if (req.query.fields) {
+      const fields = req.query.fields.split(',').join(' ');
+      query = query.select(fields);
+    } else {
+      query.select('-__v');
     }
 
     // EXECUTE QUERY.
